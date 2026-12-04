@@ -155,3 +155,15 @@ test('delete_user cascades articles comments and image paths', function () use (
     assert_same(0, count_comments($pdo));
     assert_same(0, count_images($pdo));
 });
+
+test('delete_comment removes only the selected comment', function () use ($pdo) {
+    reset_db($pdo);
+    $uid = create_user($pdo, 'author', 'a@example.com', 'hash');
+    $aid = create_article($pdo, $uid, 'Title', 'Body');
+    $first = create_comment($pdo, $aid, $uid, 'First');
+    create_comment($pdo, $aid, $uid, 'Second');
+    delete_comment($pdo, $first);
+    $comments = article_comments($pdo, $aid);
+    assert_same(1, count($comments));
+    assert_same('Second', $comments[0]['comment_text']);
+});
