@@ -123,6 +123,7 @@ app. The legacy IJDB files are preserved, and the root URL now serves the blog.
 │   ├── manual-checklist.md         # Manual QA checklist
 │   ├── setup_test_db.sh            # Creates week9_test
 │   └── schema_check.sh             # Verifies schema
+├── tests.md                        # Recorded automated/manual test results
 │
 ├── uploads/                        # Uploaded/seed images
 │   ├── .htaccess                   # Denies PHP execution
@@ -436,6 +437,8 @@ php tests/run.php
 Current suite: **55 tests**, all passing.
 
 Manual QA checklist: `tests/manual-checklist.md`.
+
+Recorded results: [`tests.md`](tests.md).
 
 ---
 
