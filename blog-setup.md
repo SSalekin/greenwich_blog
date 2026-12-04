@@ -88,6 +88,25 @@ No admin account is created automatically.
 These require Apache with `.htaccess` overrides; the included ddev config uses
 Apache for that reason.
 
+## Seed data (optional)
+
+Load the included sample content:
+
+```bash
+ddev exec php database/generate_seed_images.php
+ddev mysql -uroot -proot week9 < database/blog_seed.sql
+```
+
+The SQL is idempotent and can be re-run. It creates six articles, eleven
+comments, three local images, and four demo accounts:
+
+| Username | Role | Password |
+|---|---|---|
+| `alice` | user | `secret123` |
+| `ben` | user | `secret123` |
+| `chloe` | user | `secret123` |
+| `admin` | admin | `secret123` |
+
 ## Tests
 
 With ddev:
