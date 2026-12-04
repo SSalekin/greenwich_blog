@@ -53,7 +53,7 @@
     <?php endforeach; ?>
 
     <?php if ($currentUser !== null): ?>
-        <form action="add-comment.php" method="post">
+        <form action="add-comment.php" method="post" class="comment-form">
             <input type="hidden" name="article_id" value="<?= (int) $article['id'] ?>">
             <?= csrf_field() ?>
 
@@ -69,7 +69,9 @@
 
             <label for="comment_text">Add a comment</label>
             <textarea id="comment_text" name="comment_text" rows="4"><?= e($commentOld['comment_text'] ?? '') ?></textarea>
-            <button type="submit">Post comment</button>
+            <div class="form-actions">
+                <button type="submit">Post comment</button>
+            </div>
         </form>
     <?php else: ?>
         <p><a href="login.php">Log in</a> to comment.</p>

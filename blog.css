@@ -386,6 +386,17 @@ textarea {
     resize: vertical;
 }
 
+.comment-form textarea {
+    display: block;
+    max-width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
+
 button,
 input[type="submit"] {
     display: inline-block;

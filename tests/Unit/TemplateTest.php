@@ -218,4 +218,6 @@ test('article owner actions are grouped in one row', function () {
     assert_contains('button-link', $html);
     assert_contains('edit-article.php?id=1', $html);
     assert_contains('delete-article.php', $html);
+    assert_contains('class="comment-form"', $html);
+    assert_contains('class="form-actions"', $html);
 });
