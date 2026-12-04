@@ -13,7 +13,7 @@
         <?php foreach ($users as $user): ?>
             <tr>
                 <td><?= (int) $user['id'] ?></td>
-                <td><?= e($user['username']) ?></td>
+                <td><a href="profile.php?id=<?= (int) $user['id'] ?>"><?= e($user['username']) ?></a></td>
                 <td><?= e($user['email']) ?></td>
                 <td><?= e($user['role']) ?></td>
                 <td><?= (int) $user['article_count'] ?></td>

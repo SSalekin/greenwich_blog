@@ -85,6 +85,45 @@ function validate_comment(array $data): array
     return $errors;
 }
 
+function validate_profile(array $data): array
+{
+    $errors = [];
+    $displayName = trim((string) ($data['display_name'] ?? ''));
+    $bio = trim((string) ($data['bio'] ?? ''));
+
+    if (mb_strlen($displayName) < 1 || mb_strlen($displayName) > 80) {
+        $errors['display_name'] = 'Display name must be 1-80 characters.';
+    }
+
+    if (mb_strlen($bio) > 1000) {
+        $errors['bio'] = 'Bio must be at most 1,000 characters.';
+    }
+
+    return $errors;
+}
+
+function validate_password_change(array $data): array
+{
+    $errors = [];
+    $current = (string) ($data['current_password'] ?? '');
+    $new = (string) ($data['new_password'] ?? '');
+    $confirm = (string) ($data['new_password_confirm'] ?? '');
+
+    if ($current === '') {
+        $errors['current_password'] = 'Enter your current password.';
+    }
+
+    if (strlen($new) < 8 || strlen($new) > 72) {
+        $errors['new_password'] = 'New password must be 8-72 characters.';
+    }
+
+    if ($new !== $confirm) {
+        $errors['new_password_confirm'] = 'New passwords do not match.';
+    }
+
+    return $errors;
+}
+
 function normalize_page(mixed $value): int
 {
     $page = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);

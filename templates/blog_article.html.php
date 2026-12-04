@@ -2,7 +2,7 @@
 <article>
     <h2><?= e($article['title']) ?></h2>
     <p class="meta">
-        By <a href="mailto:<?= e($article['author_email']) ?>"><?= e($article['author_name']) ?></a>
+        By <a href="profile.php?id=<?= (int) $article['user_id'] ?>"><?= e($article['author_name']) ?></a>
         on <?= e(format_datetime($article['created_at'])) ?>
     </p>
 
@@ -38,7 +38,7 @@
     <?php foreach ($comments as $comment): ?>
         <div class="comment">
             <p class="meta">
-                <strong><?= e($comment['author_name']) ?></strong>
+                <strong><a href="profile.php?id=<?= (int) $comment['user_id'] ?>"><?= e($comment['author_name']) ?></a></strong>
                 on <?= e(format_datetime($comment['created_at'])) ?>
             </p>
             <p><?= nl2br(e($comment['comment_text'])) ?></p>

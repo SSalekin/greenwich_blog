@@ -20,11 +20,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         http_response_code(422);
     } else {
         if (password_needs_rehash((string) $user['password_hash'], PASSWORD_DEFAULT)) {
-            $newHash = password_hash($password, PASSWORD_DEFAULT);
-            blog_query($pdo, 'UPDATE users SET password_hash = :hash WHERE id = :id', [
-                ':hash' => $newHash,
-                ':id' => (int) $user['id'],
-            ]);
+            update_user_password($pdo, (int) $user['id'], password_hash($password, PASSWORD_DEFAULT));
         }
 
         login_user((int) $user['id']);

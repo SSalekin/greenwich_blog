@@ -56,6 +56,18 @@ Run against a local PHP/Apache/MySQL stack with the `week9` schema imported and
 - [ ] Deleting a user removes their articles, comments, and uploaded image files.
 - [ ] Admin can delete any article or comment.
 
+## Profiles
+
+- [ ] `profile.php?id=N` shows display name, username, bio, join date, and authored articles publicly.
+- [ ] Author names on the article list, article page, and comments link to profiles.
+- [ ] A logged-in user opening `profile.php` sees their own profile.
+- [ ] The owner can update display name and bio.
+- [ ] Username and email are visible but read-only; neither changes after saving.
+- [ ] The owner can change password with the current password.
+- [ ] A wrong current password is rejected.
+- [ ] A non-owner receives 403 when posting profile edits.
+- [ ] A guest is redirected to login when trying to edit.
+
 ## Security
 
 - [ ] Title/body/comment containing `<script>alert(1)</script>` renders as text, not script.

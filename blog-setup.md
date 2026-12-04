@@ -37,6 +37,13 @@ ddev mysql -uroot -proot -e "CREATE DATABASE IF NOT EXISTS week9 CHARACTER SET u
 ddev mysql -uroot -proot week9 < database/blog_schema.sql
 ```
 
+If the database already exists from an earlier version, apply the profile
+migration once instead of re-importing the schema:
+
+```bash
+ddev mysql -uroot -proot week9 < database/migrations/2026-12-04_add_profile_fields.sql
+```
+
 Ensure uploads are writable:
 
 ```bash
@@ -48,6 +55,8 @@ default URL is:
 
 - Blog: `https://coursework.ddev.site/blog.php`
 - Admin: `https://coursework.ddev.site/admin.php`
+- Profiles: `https://coursework.ddev.site/profile.php` (own) or
+  `https://coursework.ddev.site/profile.php?id=3` (public)
 
 If the project was cloned under a different ddev name, run `ddev describe` to
 get the project URL.
@@ -61,6 +70,13 @@ On XAMPP/LAMP, import the schema with your local MySQL client:
 
 ```bash
 mysql -u root week9 < database/blog_schema.sql
+```
+
+If the database already exists from an earlier version, apply the profile
+migration once:
+
+```bash
+mysql -u root week9 < database/migrations/2026-12-04_add_profile_fields.sql
 ```
 
 The blog then falls back to the untouched

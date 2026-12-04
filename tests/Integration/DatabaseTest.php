@@ -167,3 +167,47 @@ test('delete_comment removes only the selected comment', function () use ($pdo) 
     assert_same(1, count($comments));
     assert_same('Second', $comments[0]['comment_text']);
 });
+
+test('create_user defaults display_name to the username', function () use ($pdo) {
+    reset_db($pdo);
+    $uid = create_user($pdo, 'alice', 'alice@example.com', 'hash');
+    assert_same('alice', find_user_by_id($pdo, $uid)['display_name']);
+});
+
+test('update_user_profile changes only display name and bio', function () use ($pdo) {
+    reset_db($pdo);
+    $uid = create_user($pdo, 'alice', 'alice@example.com', 'hash');
+    update_user_profile($pdo, $uid, 'Alice Hart', 'Writing about design and attention.');
+    $user = find_user_by_id($pdo, $uid);
+    assert_same('Alice Hart', $user['display_name']);
+    assert_same('Writing about design and attention.', $user['bio']);
+    assert_same('alice', $user['username']);
+    assert_same('alice@example.com', $user['email']);
+});
+
+test('update_user_password stores a verifiable hash', function () use ($pdo) {
+    reset_db($pdo);
+    $uid = create_user($pdo, 'alice', 'alice@example.com', password_hash('oldpass123', PASSWORD_DEFAULT));
+    update_user_password($pdo, $uid, password_hash('newpass123', PASSWORD_DEFAULT));
+    $user = find_user_by_id($pdo, $uid);
+    assert_true(password_verify('newpass123', $user['password_hash']));
+    assert_false(password_verify('oldpass123', $user['password_hash']));
+});
+
+test('articles_by_user returns only the requested author with counts', function () use ($pdo) {
+    reset_db($pdo);
+    $alice = create_user($pdo, 'alice', 'alice@example.com', 'hash');
+    $ben = create_user($pdo, 'ben', 'ben@example.com', 'hash');
+    $a1 = create_article($pdo, $alice, 'Alice one', 'Body');
+    create_article($pdo, $alice, 'Alice two', 'Body');
+    $benArticle = create_article($pdo, $ben, 'Ben one', 'Body');
+    create_comment($pdo, $a1, $ben, 'Hello');
+    create_image($pdo, $a1, 'uploads/x.png', 'x.png', 'image/png', 10, 'Title');
+
+    $articles = articles_by_user($pdo, $alice);
+    assert_same(2, count($articles));
+    assert_same('Alice two', $articles[0]['title']);
+    assert_same(1, $articles[1]['comment_count']);
+    assert_same(1, $articles[1]['image_count']);
+    assert_same(0, count(articles_by_user($pdo, 999)));
+});

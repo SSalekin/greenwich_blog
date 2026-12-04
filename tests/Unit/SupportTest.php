@@ -71,3 +71,27 @@ test('is_post_method is case-insensitive and rejects GET', function () {
     assert_true(is_post_method('post'));
     assert_false(is_post_method('GET'));
 });
+
+test('validate_profile enforces display name and bio limits', function () {
+    assert_same([], validate_profile(['display_name' => 'Alice', 'bio' => '']));
+    assert_same([], validate_profile(['display_name' => 'A', 'bio' => str_repeat('b', 1000)]));
+    assert_true(isset(validate_profile(['display_name' => '', 'bio' => 'x'])['display_name']));
+    assert_true(isset(validate_profile(['display_name' => 'Alice', 'bio' => str_repeat('b', 1001)])['bio']));
+});
+
+test('validate_password_change requires current, length, and confirmation', function () {
+    assert_same([], validate_password_change([
+        'current_password' => 'oldpass123',
+        'new_password' => 'newpass123',
+        'new_password_confirm' => 'newpass123',
+    ]));
+    assert_true(isset(validate_password_change([
+        'current_password' => '', 'new_password' => 'newpass123', 'new_password_confirm' => 'newpass123',
+    ])['current_password']));
+    assert_true(isset(validate_password_change([
+        'current_password' => 'oldpass123', 'new_password' => 'short', 'new_password_confirm' => 'short',
+    ])['new_password']));
+    assert_true(isset(validate_password_change([
+        'current_password' => 'oldpass123', 'new_password' => 'newpass123', 'new_password_confirm' => 'otherpass123',
+    ])['new_password_confirm']));
+});

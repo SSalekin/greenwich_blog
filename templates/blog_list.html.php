@@ -12,7 +12,7 @@
             <?php endif; ?>
             <h2><a href="article.php?id=<?= (int) $article['id'] ?>"><?= e($article['title']) ?></a></h2>
             <p class="meta">
-                By <?= e($article['author_name']) ?>
+                By <a href="profile.php?id=<?= (int) $article['user_id'] ?>"><?= e($article['author_name']) ?></a>
                 on <?= e(format_datetime($article['created_at'])) ?>
             </p>
             <p><?= e(article_snippet($article['body'])) ?></p>

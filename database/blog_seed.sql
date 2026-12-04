@@ -12,15 +12,17 @@ SET NAMES utf8mb4;
 
 START TRANSACTION;
 
-INSERT INTO users (username, email, password_hash, role, created_at) VALUES
-('alice', 'alice@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', '2026-11-01 09:00:00'),
-('ben', 'ben@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', '2026-11-01 09:05:00'),
-('chloe', 'chloe@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', '2026-11-01 09:10:00'),
-('admin', 'admin@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'admin', '2026-11-01 09:15:00')
+INSERT INTO users (username, email, password_hash, role, display_name, bio, created_at) VALUES
+('alice', 'alice@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', 'Alice Hart', 'Notes on design, attention, and the small details that make a page feel calm.', '2026-11-01 09:00:00'),
+('ben', 'ben@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', 'Ben Okafor', 'Writing about focus, craft, and the quiet parts of the work.', '2026-11-01 09:05:00'),
+('chloe', 'chloe@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', 'Chloe Lin', 'Reader, journal keeper, and collector of useful routines.', '2026-11-01 09:10:00'),
+('admin', 'admin@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'admin', 'Editorial Team', 'Keeping The Journal tidy and useful.', '2026-11-01 09:15:00')
 ON DUPLICATE KEY UPDATE
     email = VALUES(email),
     password_hash = VALUES(password_hash),
-    role = VALUES(role);
+    role = VALUES(role),
+    display_name = VALUES(display_name),
+    bio = VALUES(bio);
 
 INSERT INTO articles (user_id, title, body, created_at)
 SELECT u.id, 'Designing for calm: less interface, more attention',

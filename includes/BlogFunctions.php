@@ -37,10 +37,12 @@ function blog_count(PDO $pdo, string $sql, array $params = []): int
 
 function create_user(PDO $pdo, string $username, string $email, string $hash): int
 {
-    blog_query($pdo, 'INSERT INTO users (username, email, password_hash) VALUES (:username, :email, :hash)', [
+    blog_query($pdo, 'INSERT INTO users (username, email, password_hash, display_name)
+        VALUES (:username, :email, :hash, :display_name)', [
         ':username' => $username,
         ':email' => $email,
         ':hash' => $hash,
+        ':display_name' => $username,
     ]);
 
     return (int) $pdo->lastInsertId();
@@ -85,7 +87,7 @@ function all_users_with_counts(PDO $pdo): array
 {
     return blog_fetch_all(
         $pdo,
-        'SELECT u.id, u.username, u.email, u.role, u.created_at,
+        'SELECT u.id, u.username, u.display_name, u.email, u.role, u.created_at,
                 (SELECT COUNT(*) FROM articles a WHERE a.user_id = u.id) AS article_count,
                 (SELECT COUNT(*) FROM comments c WHERE c.user_id = u.id) AS comment_count
          FROM users u
@@ -105,6 +107,20 @@ function set_user_role(PDO $pdo, int $id, string $role): void
     }
 
     blog_query($pdo, 'UPDATE users SET role = :role WHERE id = :id', [':role' => $role, ':id' => $id]);
+}
+
+function update_user_profile(PDO $pdo, int $id, string $displayName, string $bio): void
+{
+    blog_query(
+        $pdo,
+        'UPDATE users SET display_name = :display_name, bio = :bio WHERE id = :id',
+        [':display_name' => $displayName, ':bio' => $bio === '' ? null : $bio, ':id' => $id]
+    );
+}
+
+function update_user_password(PDO $pdo, int $id, string $hash): void
+{
+    blog_query($pdo, 'UPDATE users SET password_hash = :hash WHERE id = :id', [':hash' => $hash, ':id' => $id]);
 }
 
 function delete_user(PDO $pdo, int $id): void
@@ -243,6 +259,21 @@ function all_articles_with_counts(PDO $pdo): array
 function user_article_count(PDO $pdo, int $userId): int
 {
     return blog_count($pdo, 'SELECT COUNT(*) FROM articles WHERE user_id = :user_id', [':user_id' => $userId]);
+}
+
+function articles_by_user(PDO $pdo, int $userId): array
+{
+    return blog_fetch_all(
+        $pdo,
+        'SELECT a.id, a.user_id, a.title, a.body, a.created_at, u.username AS author_name,
+                (SELECT COUNT(*) FROM comments c WHERE c.article_id = a.id) AS comment_count,
+                (SELECT COUNT(*) FROM images i WHERE i.article_id = a.id) AS image_count
+         FROM articles a
+         INNER JOIN users u ON u.id = a.user_id
+         WHERE a.user_id = :user_id
+         ORDER BY a.created_at DESC, a.id DESC',
+        [':user_id' => $userId]
+    );
 }
 
 function article_image_paths(PDO $pdo, int $articleId): array

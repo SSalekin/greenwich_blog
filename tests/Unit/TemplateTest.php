@@ -131,3 +131,50 @@ test('admin article and comment tables escape content', function () {
     assert_contains('&lt;script&gt;C&lt;/script&gt;', $comments);
     assert_contains('&lt;b&gt;T&lt;/b&gt;', $comments);
 });
+
+test('profile page renders a public view without edit controls', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_profile.html.php', [
+        'profile' => [
+            'id' => 2, 'username' => 'alice', 'email' => 'alice@example.com',
+            'display_name' => '<b>Alice</b>', 'bio' => '<script>bio</script>',
+            'created_at' => '2026-01-01 10:00:00',
+        ],
+        'articles' => [[
+            'id' => 1, 'title' => '<b>Post</b>', 'created_at' => '2026-01-02 10:00:00',
+            'comment_count' => 2, 'image_count' => 1,
+        ]],
+        'isOwner' => false,
+        'profileErrors' => [],
+        'passwordErrors' => [],
+        'profileOld' => [],
+        'passwordOld' => [],
+    ]);
+    assert_contains('&lt;b&gt;Alice&lt;/b&gt;', $html);
+    assert_contains('&lt;script&gt;bio&lt;/script&gt;', $html);
+    assert_contains('&lt;b&gt;Post&lt;/b&gt;', $html);
+    assert_false(str_contains($html, 'name="display_name"'));
+});
+
+test('profile page shows owner edit forms and read-only identity', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_profile.html.php', [
+        'profile' => [
+            'id' => 2, 'username' => 'alice', 'email' => 'alice@example.com',
+            'display_name' => 'Alice', 'bio' => 'Hello',
+            'created_at' => '2026-01-01 10:00:00',
+        ],
+        'articles' => [],
+        'isOwner' => true,
+        'profileErrors' => [],
+        'passwordErrors' => [],
+        'profileOld' => [],
+        'passwordOld' => [],
+    ]);
+    assert_contains('name="display_name"', $html);
+    assert_contains('name="current_password"', $html);
+    assert_contains('value="alice"', $html);
+    assert_contains('value="alice@example.com"', $html);
+    assert_contains('readonly', $html);
+    assert_contains('name="csrf_token"', $html);
+});

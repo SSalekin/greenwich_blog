@@ -29,7 +29,7 @@ $output = $output ?? '';
                 <?php if (($currentUser['role'] ?? '') === 'admin'): ?>
                     <li><a href="admin.php">Admin</a></li>
                 <?php endif; ?>
-                <li class="nav-user"><?= e($currentUser['username'] ?? '') ?></li>
+                <li class="nav-user"><a href="profile.php"><?= e($currentUser['username'] ?? '') ?></a></li>
                 <li>
                     <form action="logout.php" method="post" class="inline-form">
                         <?= csrf_field() ?>

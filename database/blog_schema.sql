@@ -5,6 +5,8 @@ CREATE TABLE users (
     id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     username      VARCHAR(30)  NOT NULL UNIQUE,
     email         VARCHAR(255) NOT NULL UNIQUE,
+    display_name  VARCHAR(80)  NOT NULL DEFAULT '',
+    bio           TEXT NULL,
     password_hash VARCHAR(255) NOT NULL,
     role          ENUM('user','admin') NOT NULL DEFAULT 'user',
     created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
