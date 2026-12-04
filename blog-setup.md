@@ -52,6 +52,9 @@ default URL is:
 If the project was cloned under a different ddev name, run `ddev describe` to
 get the project URL.
 
+The project root now serves `blog.php` as the landing page. The legacy
+`index.php` is still available at `/index.php`.
+
 ## Running without ddev
 
 On XAMPP/LAMP, import the schema with your local MySQL client:

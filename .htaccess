@@ -1,0 +1,3 @@
+# Serve the blog as the project landing page.
+# The legacy index.php remains available at /index.php but is no longer the default.
+DirectoryIndex blog.php index.php
