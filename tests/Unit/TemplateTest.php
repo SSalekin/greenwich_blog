@@ -66,3 +66,14 @@ test('article view renders escaped body, images, and comments', function () {
     assert_contains('&lt;alt&gt;', $html);
     assert_contains("Line1<br", $html);
 });
+
+test('auth form repopulates and escapes old values', function () {
+    $html = render_tpl('blog_auth.html.php', [
+        'mode' => 'register',
+        'errors' => ['username' => 'Invalid <username>'],
+        'old' => ['username' => '<script>x</script>', 'email' => 'a@b.com'],
+    ]);
+    assert_contains('&lt;script&gt;x&lt;/script&gt;', $html);
+    assert_contains('Invalid &lt;username&gt;', $html);
+    assert_contains('name="password_confirm"', $html);
+});
