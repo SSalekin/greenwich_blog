@@ -89,3 +89,45 @@ test('article form escapes old values and includes csrf', function () {
     assert_contains('Bad &lt;title&gt;', $html);
     assert_contains('name="csrf_token"', $html);
 });
+
+test('admin users table renders role controls and escapes values', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_admin_users.html.php', [
+        'users' => [['id' => 2, 'username' => '<b>bob</b>', 'email' => 'b@example.com',
+                     'role' => 'user', 'created_at' => '2026-01-01 10:00:00',
+                     'article_count' => 3, 'comment_count' => 1]],
+    ]);
+    assert_contains('&lt;b&gt;bob&lt;/b&gt;', $html);
+    assert_contains('name="role"', $html);
+    assert_contains('value="delete"', $html);
+});
+
+test('admin dashboard renders counts and recent items escaped', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_admin_dashboard.html.php', [
+        'counts' => ['users' => 2, 'articles' => 3, 'comments' => 4, 'images' => 5],
+        'recentArticles' => [['id' => 1, 'title' => '<b>A</b>', 'author_name' => 'alice']],
+        'recentComments' => [['id' => 1, 'comment_text' => '<script>C</script>', 'author_name' => 'bob',
+                              'article_id' => 1, 'article_title' => '<i>T</i>']],
+    ]);
+    assert_contains('&lt;b&gt;A&lt;/b&gt;', $html);
+    assert_contains('&lt;script&gt;C&lt;/script&gt;', $html);
+    assert_contains('&lt;i&gt;T&lt;/i&gt;', $html);
+});
+
+test('admin article and comment tables escape content', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $articles = render_tpl('blog_admin_articles.html.php', [
+        'articles' => [['id' => 1, 'title' => '<b>Title</b>', 'author_name' => '<i>alice</i>',
+                        'created_at' => '2026-01-01 10:00:00', 'comment_count' => 1, 'image_count' => 2]],
+    ]);
+    assert_contains('&lt;b&gt;Title&lt;/b&gt;', $articles);
+    assert_contains('&lt;i&gt;alice&lt;/i&gt;', $articles);
+
+    $comments = render_tpl('blog_admin_comments.html.php', [
+        'comments' => [['id' => 1, 'comment_text' => '<script>C</script>', 'author_name' => 'bob',
+                        'article_id' => 1, 'article_title' => '<b>T</b>', 'created_at' => '2026-01-01 10:00:00']],
+    ]);
+    assert_contains('&lt;script&gt;C&lt;/script&gt;', $comments);
+    assert_contains('&lt;b&gt;T&lt;/b&gt;', $comments);
+});
