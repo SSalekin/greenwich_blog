@@ -11,6 +11,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 require dirname(__DIR__) . '/includes/BlogSupport.php';
+require dirname(__DIR__) . '/includes/BlogAuth.php';
 
 $GLOBALS['__tests'] = [];
 
