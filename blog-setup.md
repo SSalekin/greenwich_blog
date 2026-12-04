@@ -1,7 +1,7 @@
 # Blog Platform Setup
 
-This blog is added alongside the existing Internet Joke Database (IJDB). **No
-old IJDB file is modified.**
+This blog is added alongside the existing legacy coursework app. **No old
+legacy file is modified.**
 
 ## Requirements
 
@@ -108,7 +108,7 @@ See `tests/manual-checklist.md` for the full manual verification checklist.
 
 - The blog uses ddev's `db` service when `IS_DDEV_PROJECT` is set; otherwise it
   uses the legacy `includes/DatabaseConnection.php`.
-- The legacy IJDB pages remain unchanged and still use their original
+- The legacy pages remain unchanged and still use their original
   `localhost`/`root`/empty-password connection. They are not part of the ddev
   blog configuration.
 - Uploaded image files live in `uploads/`; database rows store their relative

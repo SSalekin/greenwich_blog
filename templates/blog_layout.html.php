@@ -2,7 +2,7 @@
 defined('BLOG_BOOTSTRAP') || exit;
 
 $currentUser = $currentUser ?? null;
-$title = $title ?? 'IJDB Blog';
+$title = $title ?? 'The Journal';
 $output = $output ?? '';
 ?>
 <!DOCTYPE html>
@@ -10,17 +10,20 @@ $output = $output ?? '';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?></title>
+    <title><?= e($title) ?> · The Journal</title>
     <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-    <header>
-        <h1>IJDB Blog</h1>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="wordmark" href="blog.php">The Journal</a>
+            <span class="tagline">Stories, ideas, and notes</span>
+        </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="blog.php">Blog</a></li>
+    <nav class="site-nav" aria-label="Main navigation">
+        <ul class="nav-inner">
+            <li><a href="blog.php">Articles</a></li>
             <?php if ($currentUser !== null): ?>
                 <li><a href="write.php">Write</a></li>
                 <?php if (($currentUser['role'] ?? '') === 'admin'): ?>
@@ -30,24 +33,24 @@ $output = $output ?? '';
                 <li>
                     <form action="logout.php" method="post" class="inline-form">
                         <?= csrf_field() ?>
-                        <button type="submit">Logout</button>
+                        <button type="submit">Log out</button>
                     </form>
                 </li>
             <?php else: ?>
-                <li><a href="login.php">Login</a></li>
+                <li><a href="login.php">Log in</a></li>
                 <li><a href="register.php">Register</a></li>
             <?php endif; ?>
         </ul>
     </nav>
 
     <?php if ($flash = get_flash()): ?>
-        <div class="flash flash-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+        <div class="flash flash-<?= e($flash['type']) ?>" role="status"><?= e($flash['message']) ?></div>
     <?php endif; ?>
 
-    <main>
+    <main class="site-main">
         <?= $output ?>
     </main>
 
-    <footer>&copy; IJDB <?= date('Y') ?></footer>
+    <footer class="site-footer">&copy; <?= date('Y') ?> The Journal</footer>
 </body>
 </html>
