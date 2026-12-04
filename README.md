@@ -133,6 +133,7 @@ app. The legacy IJDB files are preserved, and the root URL now serves the blog.
 │
 ├── blog.css                        # Greenwich Blog styles
 ├── blog-setup.md                   # Detailed setup notes
+├── NAVIGATION.md                   # Mermaid navigation/site-map diagram
 ├── requirements.md                 # Original coursework requirements
 └── detail.md                       # Codebase analysis notes
 ```
@@ -163,6 +164,9 @@ Request /blog.php
 
 There is no router, framework, ORM, or Composer dependency. Each URL maps to a
 physical PHP file.
+
+See [NAVIGATION.md](NAVIGATION.md) for the full navigation/site-map diagram,
+including public, user, admin, and legacy flows.
 
 ### Data layer
 
