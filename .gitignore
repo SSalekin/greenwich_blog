@@ -46,3 +46,6 @@ dump.sql
 # Miscellaneous
 requirements.md
 detail.md
+docs/
+# Git worktrees
+.worktrees/
