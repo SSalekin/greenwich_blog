@@ -503,6 +503,10 @@ input[type="submit"]:focus-visible {
     margin-bottom: 0.15rem;
 }
 
+.profile-actions {
+    margin: 0.9rem 0 0;
+}
+
 .profile-bio {
     max-width: 70ch;
     margin: 0.85rem 0;

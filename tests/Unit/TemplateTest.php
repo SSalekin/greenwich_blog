@@ -156,7 +156,7 @@ test('profile page renders a public view without edit controls', function () {
     assert_false(str_contains($html, 'name="display_name"'));
 });
 
-test('profile page shows owner edit forms and read-only identity', function () {
+test('profile page shows an edit button for the owner', function () {
     $_SESSION = ['csrf_token' => str_repeat('a', 64)];
     $html = render_tpl('blog_profile.html.php', [
         'profile' => [
@@ -166,6 +166,20 @@ test('profile page shows owner edit forms and read-only identity', function () {
         ],
         'articles' => [],
         'isOwner' => true,
+    ]);
+    assert_contains('edit-profile.php', $html);
+    assert_contains('Edit profile', $html);
+    assert_false(str_contains($html, 'name="display_name"'));
+});
+
+test('edit profile page shows forms and read-only identity', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_profile_edit.html.php', [
+        'profile' => [
+            'id' => 2, 'username' => 'alice', 'email' => 'alice@example.com',
+            'display_name' => 'Alice', 'bio' => 'Hello',
+            'created_at' => '2026-01-01 10:00:00',
+        ],
         'profileErrors' => [],
         'passwordErrors' => [],
         'profileOld' => [],
@@ -177,6 +191,7 @@ test('profile page shows owner edit forms and read-only identity', function () {
     assert_contains('value="alice@example.com"', $html);
     assert_contains('readonly', $html);
     assert_contains('name="csrf_token"', $html);
+    assert_contains('action="edit-profile.php"', $html);
 });
 
 test('blog list shows search form and preserves the query in pagination', function () {

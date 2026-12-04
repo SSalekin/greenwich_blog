@@ -70,6 +70,8 @@ Run against a local PHP/Apache/MySQL stack with the `week9` schema imported and
 - [ ] `profile.php?id=N` shows display name, username, bio, join date, and authored articles publicly.
 - [ ] Author names on the article list, article page, and comments link to profiles.
 - [ ] A logged-in user opening `profile.php` sees their own profile.
+- [ ] The profile page shows an **Edit profile** button for the owner.
+- [ ] The button opens `edit-profile.php`, which contains the edit forms.
 - [ ] The owner can update display name and bio.
 - [ ] Username and email are visible but read-only; neither changes after saving.
 - [ ] The owner can change password with the current password.

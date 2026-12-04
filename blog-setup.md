@@ -57,6 +57,7 @@ default URL is:
 - Admin: `https://coursework.ddev.site/admin.php`
 - Profiles: `https://coursework.ddev.site/profile.php` (own) or
   `https://coursework.ddev.site/profile.php?id=3` (public)
+- Edit profile: `https://coursework.ddev.site/edit-profile.php` (owner only)
 
 If the project was cloned under a different ddev name, run `ddev describe` to
 get the project URL.
