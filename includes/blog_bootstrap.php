@@ -63,7 +63,21 @@ set_exception_handler(function (Throwable $e): void {
 $currentUser = null;
 
 try {
-    require __DIR__ . '/DatabaseConnection.php';
+    if (getenv('IS_DDEV_PROJECT') === 'true' || getenv('BLOG_DB_HOST') !== false) {
+        // DDEV: the database service is reachable as `db`, not `localhost`.
+        $dbHost = getenv('BLOG_DB_HOST') ?: 'db';
+        $dbName = getenv('BLOG_DB_NAME') ?: 'week9';
+        $dbUser = getenv('BLOG_DB_USER') ?: 'root';
+        $dbPass = getenv('BLOG_DB_PASS') ?: 'root';
+        $pdo = new PDO(
+            "mysql:host={$dbHost};dbname={$dbName};charset=utf8mb4",
+            $dbUser,
+            $dbPass
+        );
+    } else {
+        // Non-DDEV setup: keep using the untouched legacy connection file.
+        require __DIR__ . '/DatabaseConnection.php';
+    }
 
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
