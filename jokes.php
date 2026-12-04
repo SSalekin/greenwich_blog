@@ -1,7 +1,7 @@
 <?php
 try{
     include 'includes/DatabaseConnection.php';
-    include 'includes/DataBaseFunctions.php';
+    include 'includes/DatabaseFunctions.php';
 
     $jokes = allJokes($pdo);
     $title = 'Joke list';

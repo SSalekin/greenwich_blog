@@ -93,6 +93,6 @@ Run against a local PHP/Apache/MySQL stack with the `week9` schema imported and
 ## Regression
 
 - [ ] `index.php` still renders the old IJDB home page.
-- [ ] `jokes.php` behaves as before (note: the pre-existing case-sensitive include bug may make it fail on Linux; this is unrelated to the blog).
-- [ ] `admin/jokes.php` and `admin/cats.php` behave as before.
-- [ ] No old file appears in `git diff` against the baseline.
+- [ ] `jokes.php` behaves correctly after the include-casing fix.
+- [ ] `admin/jokes.php` and `admin/cats.php` behave correctly after the include-casing fix.
+- [ ] Legacy changes are limited to the three include-casing fixes.

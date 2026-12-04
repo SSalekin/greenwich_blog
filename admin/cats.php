@@ -1,7 +1,7 @@
 <?php
 try{
     include '../includes/DatabaseConnection.php';
-    include '../includes/DataBaseFunctions.php';
+    include '../includes/DatabaseFunctions.php';
 
     $cats = allCategories($pdo);
     $title = 'Category list';

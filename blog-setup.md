@@ -1,7 +1,7 @@
 # Blog Platform Setup
 
-This blog is added alongside the existing legacy coursework app. **No old
-legacy file is modified.**
+This blog is added alongside the existing legacy coursework app. The legacy app
+remains in place; only its case-sensitive include path was corrected.
 
 ## Requirements
 
@@ -147,8 +147,9 @@ See `tests/manual-checklist.md` for the full manual verification checklist.
 
 - The blog uses ddev's `db` service when `IS_DDEV_PROJECT` is set; otherwise it
   uses the legacy `includes/DatabaseConnection.php`.
-- The legacy pages remain unchanged and still use their original
+- The legacy pages remain in place and still use their original
   `localhost`/`root`/empty-password connection. They are not part of the ddev
-  blog configuration.
+  blog configuration. The only legacy change is the include-casing fix in
+  `jokes.php`, `admin/jokes.php`, and `admin/cats.php`.
 - Uploaded image files live in `uploads/`; database rows store their relative
   paths.
