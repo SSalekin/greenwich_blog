@@ -1,9 +1,30 @@
 <?php defined('BLOG_BOOTSTRAP') || exit; ?>
+<?php $search = $search ?? ''; ?>
 <h2>Articles</h2>
-<p><?= (int) $pagination['total'] ?> article(s) in the blog.</p>
+
+<form action="blog.php" method="get" class="search-form" role="search">
+    <label class="visually-hidden" for="article-search">Search articles</label>
+    <input type="search" id="article-search" name="q" value="<?= e($search) ?>" placeholder="Search by title or author" maxlength="100">
+    <button type="submit">Search</button>
+    <?php if ($search !== ''): ?>
+        <a class="search-clear" href="blog.php">Clear</a>
+    <?php endif; ?>
+</form>
+
+<p>
+    <?php if ($search !== ''): ?>
+        <?= (int) $pagination['total'] ?> result<?= (int) $pagination['total'] === 1 ? '' : 's' ?> for &ldquo;<?= e($search) ?>&rdquo;.
+    <?php else: ?>
+        <?= (int) $pagination['total'] ?> article<?= (int) $pagination['total'] === 1 ? '' : 's' ?> in the blog.
+    <?php endif; ?>
+</p>
 
 <?php if (empty($articles)): ?>
-    <p>No articles yet. <a href="write.php">Write the first one</a>.</p>
+    <?php if ($search !== ''): ?>
+        <p>No articles match &ldquo;<?= e($search) ?>&rdquo;. <a href="blog.php">Clear search</a>.</p>
+    <?php else: ?>
+        <p>No articles yet. <a href="write.php">Write the first one</a>.</p>
+    <?php endif; ?>
 <?php else: ?>
     <?php foreach ($articles as $article): ?>
         <article class="article-card">
@@ -21,11 +42,11 @@
 
     <nav class="pagination" aria-label="Article pages">
         <?php if ((int) $pagination['page'] > 1): ?>
-            <a href="blog.php?page=<?= (int) $pagination['page'] - 1 ?>">&larr; Newer</a>
+            <a href="<?= e('blog.php?' . http_build_query(['page' => (int) $pagination['page'] - 1, 'q' => $search])) ?>">&larr; Newer</a>
         <?php endif; ?>
         <span>Page <?= (int) $pagination['page'] ?> of <?= (int) $pagination['pages'] ?></span>
         <?php if ((int) $pagination['page'] < (int) $pagination['pages']): ?>
-            <a href="blog.php?page=<?= (int) $pagination['page'] + 1 ?>">Older &rarr;</a>
+            <a href="<?= e('blog.php?' . http_build_query(['page' => (int) $pagination['page'] + 1, 'q' => $search])) ?>">Older &rarr;</a>
         <?php endif; ?>
     </nav>
 <?php endif; ?>

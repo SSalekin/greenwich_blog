@@ -45,6 +45,15 @@ Run against a local PHP/Apache/MySQL stack with the `week9` schema imported and
 - [ ] Admin can delete any comment.
 - [ ] An unrelated user cannot delete someone else's comment (403).
 
+## Search
+
+- [ ] The Articles page shows a minimal search box.
+- [ ] Search matches article titles, usernames, and display names.
+- [ ] Search is case-insensitive and supports partial matches.
+- [ ] No-result search shows a clear empty state and a clear link.
+- [ ] Pagination links preserve the search query.
+- [ ] Search input is escaped when reflected on the page.
+
 ## Admin
 
 - [ ] Non-admin gets 403 on `admin.php`, `admin-users.php`, `admin-articles.php`, `admin-comments.php`.

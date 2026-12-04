@@ -178,3 +178,24 @@ test('profile page shows owner edit forms and read-only identity', function () {
     assert_contains('readonly', $html);
     assert_contains('name="csrf_token"', $html);
 });
+
+test('blog list shows search form and preserves the query in pagination', function () {
+    $html = render_tpl('blog_list.html.php', [
+        'articles' => [[
+            'id' => 1, 'user_id' => 2, 'title' => 'Calm interfaces', 'body' => 'Body',
+            'author_name' => 'alice', 'created_at' => '2026-01-01 10:00:00', 'thumbnail_path' => null,
+        ]],
+        'pagination' => ['total' => 1, 'page' => 1, 'pages' => 3],
+        'search' => 'calm & focus',
+    ]);
+    assert_contains('name="q"', $html);
+    assert_contains('value="calm &amp; focus"', $html);
+    assert_contains('q=calm+%26+focus', $html);
+
+    $empty = render_tpl('blog_list.html.php', [
+        'articles' => [],
+        'pagination' => ['total' => 0, 'page' => 1, 'pages' => 1],
+        'search' => 'calm & focus',
+    ]);
+    assert_contains('No articles match', $empty);
+});

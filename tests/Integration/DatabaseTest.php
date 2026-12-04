@@ -211,3 +211,32 @@ test('articles_by_user returns only the requested author with counts', function 
     assert_same(1, $articles[1]['image_count']);
     assert_same(0, count(articles_by_user($pdo, 999)));
 });
+
+test('paginated_articles searches title, username, and display name', function () use ($pdo) {
+    reset_db($pdo);
+    $alice = create_user($pdo, 'alice', 'alice@example.com', 'hash');
+    update_user_profile($pdo, $alice, 'Alice Hart', 'Design notes.');
+    $ben = create_user($pdo, 'ben', 'ben@example.com', 'hash');
+    create_article($pdo, $alice, 'Calm interfaces', 'Body');
+    create_article($pdo, $ben, 'Deep work', 'Body');
+
+    $byTitle = paginated_articles($pdo, 1, 10, 'calm');
+    assert_same(1, $byTitle['total']);
+    assert_same('Calm interfaces', $byTitle['items'][0]['title']);
+
+    $byUsername = paginated_articles($pdo, 1, 10, 'alice');
+    assert_same(1, $byUsername['total']);
+    assert_same('Calm interfaces', $byUsername['items'][0]['title']);
+
+    $byDisplayName = paginated_articles($pdo, 1, 10, 'Alice Hart');
+    assert_same(1, $byDisplayName['total']);
+
+    $caseInsensitive = paginated_articles($pdo, 1, 10, 'CALM');
+    assert_same(1, $caseInsensitive['total']);
+
+    $empty = paginated_articles($pdo, 1, 10, 'no-such-article');
+    assert_same(0, $empty['total']);
+    assert_same(1, $empty['page']);
+    assert_same(1, $empty['pages']);
+    assert_same([], $empty['items']);
+});

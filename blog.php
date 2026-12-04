@@ -2,9 +2,11 @@
 require __DIR__ . '/includes/blog_bootstrap.php';
 
 $page = normalize_page($_GET['page'] ?? null);
-$pagination = paginated_articles($pdo, $page, 10);
+$search = trim((string) ($_GET['q'] ?? ''));
+$search = mb_substr($search, 0, 100);
+$pagination = paginated_articles($pdo, $page, 10, $search);
 $articles = $pagination['items'];
-$title = 'Blog';
+$title = $search !== '' ? 'Search: ' . $search : 'Blog';
 
 ob_start();
 include __DIR__ . '/templates/blog_list.html.php';

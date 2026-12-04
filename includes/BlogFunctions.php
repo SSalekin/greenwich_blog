@@ -191,10 +191,33 @@ function first_article_image(PDO $pdo, int $articleId): ?array
     );
 }
 
-function paginated_articles(PDO $pdo, int $page, int $perPage = 10): array
+function paginated_articles(PDO $pdo, int $page, int $perPage = 10, ?string $search = null): array
 {
     $perPage = max(1, $perPage);
-    $total = count_articles($pdo);
+    $search = trim((string) $search);
+    $where = '';
+    $params = [];
+
+    if ($search !== '') {
+        $like = '%' . addcslashes($search, '\\%_') . '%';
+        $where = 'WHERE (a.title LIKE :search_title OR u.username LIKE :search_username OR u.display_name LIKE :search_display)';
+        $params = [
+            ':search_title' => $like,
+            ':search_username' => $like,
+            ':search_display' => $like,
+        ];
+    }
+
+    if ($search === '') {
+        $total = count_articles($pdo);
+    } else {
+        $total = blog_count(
+            $pdo,
+            'SELECT COUNT(*) FROM articles a INNER JOIN users u ON u.id = a.user_id ' . $where,
+            $params
+        );
+    }
+
     $pages = max(1, (int) ceil($total / $perPage));
     $page = max(1, min($page, $pages));
     $offset = ($page - 1) * $perPage;
@@ -204,10 +227,14 @@ function paginated_articles(PDO $pdo, int $page, int $perPage = 10): array
                    (SELECT i.file_path FROM images i WHERE i.article_id = a.id ORDER BY i.id ASC LIMIT 1) AS thumbnail_path
             FROM articles a
             INNER JOIN users u ON u.id = a.user_id
+            ' . $where . '
             ORDER BY a.created_at DESC, a.id DESC
             LIMIT :limit OFFSET :offset';
 
     $stmt = $pdo->prepare($sql);
+    foreach ($params as $key => $value) {
+        $stmt->bindValue($key, $value, PDO::PARAM_STR);
+    }
     $stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
     $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
     $stmt->execute();
