@@ -113,8 +113,8 @@ ddev exec php database/generate_seed_images.php
 ddev mysql -uroot -proot week9 < database/blog_seed.sql
 ```
 
-The SQL is idempotent and can be re-run. It creates six articles, eleven
-comments, three local images, and four demo accounts:
+The SQL is idempotent and can be re-run. It creates twenty-six articles,
+eleven comments, three local images, and four demo accounts:
 
 | Username | Role | Password |
 |---|---|---|

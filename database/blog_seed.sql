@@ -168,4 +168,204 @@ FROM articles a
 WHERE a.title = 'The quiet power of a daily journal'
   AND NOT EXISTS (SELECT 1 FROM images i WHERE i.article_id = a.id AND i.file_path = 'uploads/seed-journal.png');
 
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'The case for a smaller toolkit',
+'Most projects do not need another tool. They need a smaller set of tools used with more care. Every new app adds a place to check, a login to remember, and a decision to make.
+
+Choose a few tools that fit the work. Learn them well. The goal is not to collect options; it is to make the next step obvious.',
+'2026-10-06 09:20:00'
+FROM users u
+WHERE u.username = 'alice'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'The case for a smaller toolkit');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'How to start when the task is vague',
+'A vague task is usually a task that has not been defined yet. Before you start, write down what finished looks like in one sentence.
+
+Then list the smallest next action. If the action still feels unclear, split it again. Clarity is often a product of narrowing, not planning.',
+'2026-10-09 14:10:00'
+FROM users u
+WHERE u.username = 'ben'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'How to start when the task is vague');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'A notebook is a thinking tool',
+'A notebook is not an archive. It is a place to think in public with yourself. The value comes from the act of writing, not from keeping every page perfect.
+
+Use it to capture questions, sketches, and half-formed ideas. Review it weekly and keep only what still has energy.',
+'2026-10-13 08:30:00'
+FROM users u
+WHERE u.username = 'chloe'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'A notebook is a thinking tool');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Editing is where the work begins',
+'A first draft is a pile of useful material. Editing is the work of turning that material into something another person can follow.
+
+Cut the parts that repeat. Move the point earlier. Read the result aloud and fix the places where you stumble.',
+'2026-10-16 11:45:00'
+FROM users u
+WHERE u.username = 'admin'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Editing is where the work begins');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Designing a homepage that earns trust',
+'A homepage has a short window to answer three questions: what is this, who is it for, and why should I stay? Clear hierarchy matters more than decoration.
+
+Lead with the work. Keep the navigation small. Let the writing do the persuading.',
+'2026-10-20 10:05:00'
+FROM users u
+WHERE u.username = 'alice'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Designing a homepage that earns trust');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'The cost of context switching',
+'Every switch has a tail. The visible interruption is short, but the recovery time is longer than most of us admit.
+
+Group similar work together and protect one block for the task that matters. Fewer transitions often produce more finished work than a busy calendar.',
+'2026-10-23 15:25:00'
+FROM users u
+WHERE u.username = 'ben'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'The cost of context switching');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Reading slowly on purpose',
+'Speed reading is a useful skill for some material and a terrible default for everything else. Some books reward a slower pace.
+
+Read a page twice. Mark one sentence that changed your mind. Let the idea settle before moving on.',
+'2026-10-27 07:55:00'
+FROM users u
+WHERE u.username = 'chloe'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Reading slowly on purpose');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'A short guide to better headlines',
+'A headline should promise something specific. Cleverness is optional; clarity is not.
+
+Name the reader, the problem, or the outcome. Then remove every word that does not help the promise.',
+'2026-10-30 13:15:00'
+FROM users u
+WHERE u.username = 'admin'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'A short guide to better headlines');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'White space is not wasted space',
+'Empty space is a design material. It separates ideas, lowers the cost of reading, and gives important elements room to be seen.
+
+When a layout feels crowded, remove an element before shrinking everything. The page will usually become easier to use.',
+'2026-11-02 09:40:00'
+FROM users u
+WHERE u.username = 'alice'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'White space is not wasted space');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Building a second brain that you actually use',
+'A knowledge system only works if it helps you find and use an idea later. Collecting is the easy part; retrieval is the point.
+
+Keep a small inbox, write short summaries in your own words, and link notes to a project. A system you do not open is just storage.',
+'2026-11-05 16:00:00'
+FROM users u
+WHERE u.username = 'ben'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Building a second brain that you actually use');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Morning pages without the pressure',
+'Morning pages are not a performance. They are a way to clear the noise before the day starts.
+
+Write for ten minutes without editing. If you miss a day, begin again the next morning. Consistency matters more than a perfect streak.',
+'2026-11-08 08:10:00'
+FROM users u
+WHERE u.username = 'chloe'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Morning pages without the pressure');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'What we mean by editorial quality',
+'Editorial quality is not a matter of sounding formal. It is the result of care: accurate claims, clear structure, and respect for the reader.
+
+Good editing removes confusion. It does not remove the writer''s voice.',
+'2026-11-11 12:30:00'
+FROM users u
+WHERE u.username = 'admin'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'What we mean by editorial quality');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Typography for people who are not designers',
+'You do not need a large type system to make a page readable. Start with one family, a comfortable size, and generous line height.
+
+Limit the number of weights and keep the measure between 60 and 75 characters. Small choices repeated with discipline create a calm page.',
+'2026-11-14 10:50:00'
+FROM users u
+WHERE u.username = 'alice'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Typography for people who are not designers');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'The two-list method for a calmer week',
+'Keep two lists: what must happen this week and what can wait. The second list is not a failure; it is a boundary.
+
+Review both lists on Friday. Move only what still deserves attention. Most weeks become calmer when the list has an edge.',
+'2026-11-16 14:40:00'
+FROM users u
+WHERE u.username = 'ben'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'The two-list method for a calmer week');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Walking as a creative practice',
+'A walk without a podcast can be surprisingly productive. Movement gives the mind enough structure to wander without getting lost.
+
+Bring a question and leave the phone in your pocket. Notice what you notice. Write it down when you return.',
+'2026-11-19 09:05:00'
+FROM users u
+WHERE u.username = 'chloe'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Walking as a creative practice');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Writing a bio that sounds like you',
+'A good bio is specific without becoming a resume. It tells the reader what you care about and what you bring to the work.
+
+Keep it short. Mention one useful detail, one point of view, and where to find more. Read it aloud to hear whether it sounds human.',
+'2026-11-21 11:20:00'
+FROM users u
+WHERE u.username = 'admin'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Writing a bio that sounds like you');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'A practical guide to image alt text',
+'Alt text is part of the content, not an afterthought. Describe what matters in the image for someone who cannot see it.
+
+Skip phrases like image of. Say what the image shows and why it matters in this context. Keep it short unless the detail is essential.',
+'2026-11-24 13:35:00'
+FROM users u
+WHERE u.username = 'alice'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'A practical guide to image alt text');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'When to stop researching and start making',
+'Research feels like progress because it is always available. At some point it becomes a way to delay the first draft.
+
+Set a research budget: a time box, a source limit, or a question you need answered. When the budget is spent, make something small and learn from it.',
+'2026-11-26 15:50:00'
+FROM users u
+WHERE u.username = 'ben'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'When to stop researching and start making');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'The pleasure of a finished notebook',
+'A finished notebook is not a trophy. It is evidence that you showed up long enough to fill the pages.
+
+Before starting a new one, read the old one quickly. Notice the questions that repeated. They are often a better map than a fresh plan.',
+'2026-11-28 08:25:00'
+FROM users u
+WHERE u.username = 'chloe'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'The pleasure of a finished notebook');
+
+INSERT INTO articles (user_id, title, body, created_at)
+SELECT u.id, 'Small rituals for better publishing',
+'Publishing gets easier when the last steps are routine. Keep a short checklist: read once for clarity, check links, review the title, and preview the page.
+
+A small ritual removes the friction that turns a finished draft into an unfinished task.',
+'2026-12-03 09:30:00'
+FROM users u
+WHERE u.username = 'admin'
+  AND NOT EXISTS (SELECT 1 FROM articles a WHERE a.title = 'Small rituals for better publishing');
+
 COMMIT;
