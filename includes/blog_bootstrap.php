@@ -12,6 +12,14 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+ini_set('display_errors', '0');
+
+if (!headers_sent()) {
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+}
+
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('UTC');
 
@@ -39,6 +47,18 @@ function render_error(int $status, string $message): void
     include __DIR__ . '/../templates/blog_layout.html.php';
     exit;
 }
+
+set_exception_handler(function (Throwable $e): void {
+    error_log('Unhandled blog exception: ' . $e->getMessage());
+
+    try {
+        render_error(500, 'A server error occurred.');
+    } catch (Throwable $inner) {
+        error_log('Error handler failed: ' . $inner->getMessage());
+        http_response_code(500);
+        echo 'A server error occurred.';
+    }
+});
 
 $currentUser = null;
 

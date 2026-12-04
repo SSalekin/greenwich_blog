@@ -15,3 +15,11 @@ test('current_user loads the session user and is_admin reflects role', function 
     assert_same('admin1', current_user()['username']);
     assert_true(is_admin());
 });
+
+test('is_logged_in is false for a deleted user session', function () use ($pdo) {
+    reset_db($pdo);
+    $_SESSION = ['user_id' => 999];
+    reset_current_user_cache();
+    assert_false(is_logged_in());
+    assert_false(isset($_SESSION['user_id']));
+});

@@ -17,6 +17,9 @@ function current_user(): ?array
     }
 
     $user = find_user_by_id($pdo, (int) $_SESSION['user_id']);
+    if ($user === null) {
+        unset($_SESSION['user_id']);
+    }
     $GLOBALS['__blog_current_user'] = $user ?: null;
 
     return $GLOBALS['__blog_current_user'];
@@ -29,7 +32,7 @@ function reset_current_user_cache(): void
 
 function is_logged_in(): bool
 {
-    return isset($_SESSION['user_id']);
+    return current_user() !== null;
 }
 
 function is_admin(): bool
