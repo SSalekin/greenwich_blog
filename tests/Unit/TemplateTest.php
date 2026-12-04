@@ -77,3 +77,15 @@ test('auth form repopulates and escapes old values', function () {
     assert_contains('Invalid &lt;username&gt;', $html);
     assert_contains('name="password_confirm"', $html);
 });
+
+test('article form escapes old values and includes csrf', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_form.html.php', [
+        'mode' => 'create', 'article' => null, 'images' => [],
+        'errors' => ['title' => 'Bad <title>'],
+        'old' => ['title' => '<script>x</script>', 'body' => 'Body'],
+    ]);
+    assert_contains('&lt;script&gt;x&lt;/script&gt;', $html);
+    assert_contains('Bad &lt;title&gt;', $html);
+    assert_contains('name="csrf_token"', $html);
+});

@@ -189,3 +189,130 @@ function format_datetime(?string $value): string
 
     return $timestamp === false ? '' : date('d M Y, H:i', $timestamp);
 }
+
+function upload_absolute_path(string $relativePath): string
+{
+    return dirname(__DIR__) . '/' . ltrim($relativePath, '/');
+}
+
+function store_uploaded_images(array $files, string $altText, string $uploadDir): array
+{
+    $names = $files['name'] ?? [];
+    $errors = $files['error'] ?? [];
+    $tmpNames = $files['tmp_name'] ?? [];
+    $sizes = $files['size'] ?? [];
+
+    if (!is_array($names)) {
+        $names = [$names];
+        $errors = [$errors];
+        $tmpNames = [$tmpNames];
+        $sizes = [$sizes];
+    }
+
+    $normalized = [];
+    foreach ($names as $index => $name) {
+        $error = (int) ($errors[$index] ?? UPLOAD_ERR_NO_FILE);
+        if ($error === UPLOAD_ERR_NO_FILE) {
+            continue;
+        }
+
+        $normalized[] = [
+            'name' => (string) $name,
+            'error' => $error,
+            'tmp_name' => (string) ($tmpNames[$index] ?? ''),
+            'size' => (int) ($sizes[$index] ?? 0),
+        ];
+    }
+
+    if ($normalized === []) {
+        return ['images' => [], 'errors' => []];
+    }
+
+    if (count($normalized) > 5) {
+        return ['images' => [], 'errors' => ['You may upload at most 5 images at a time.']];
+    }
+
+    $errors = [];
+    foreach ($normalized as $file) {
+        $fileErrors = validate_upload_meta($file);
+        if ($fileErrors !== []) {
+            $errors = array_merge($errors, $fileErrors);
+        }
+    }
+
+    if ($errors !== []) {
+        return ['images' => [], 'errors' => array_values(array_unique($errors))];
+    }
+
+    if (!is_dir($uploadDir) && !mkdir($uploadDir, 0775, true) && !is_dir($uploadDir)) {
+        return ['images' => [], 'errors' => ['The uploads directory is not writable.']];
+    }
+
+    $allowed = allowed_image_mimes();
+    $images = [];
+    $moved = [];
+
+    foreach ($normalized as $file) {
+        $mime = '';
+        if (class_exists('finfo')) {
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $detected = $finfo->file($file['tmp_name']);
+            if (is_string($detected)) {
+                $mime = $detected;
+            }
+        } elseif (function_exists('mime_content_type')) {
+            $mime = (string) mime_content_type($file['tmp_name']);
+        }
+
+        $extension = $allowed[$mime] ?? '';
+        if ($extension === '') {
+            $errors[] = 'Only JPEG, PNG, GIF, and WebP images are allowed.';
+            break;
+        }
+
+        $storedName = bin2hex(random_bytes(16)) . '.' . $extension;
+        $destination = rtrim($uploadDir, '/') . '/' . $storedName;
+
+        $ok = is_uploaded_file($file['tmp_name'])
+            ? move_uploaded_file($file['tmp_name'], $destination)
+            : rename($file['tmp_name'], $destination);
+
+        if (!$ok) {
+            $errors[] = 'The uploaded image could not be saved.';
+            break;
+        }
+
+        $moved[] = $destination;
+        $images[] = [
+            'file_path' => 'uploads/' . $storedName,
+            'original_name' => basename($file['name']),
+            'mime_type' => $mime,
+            'file_size' => $file['size'],
+            'alt_text' => mb_substr($altText, 0, 255),
+        ];
+    }
+
+    if ($errors !== []) {
+        foreach ($moved as $path) {
+            delete_uploaded_file($path);
+        }
+
+        return ['images' => [], 'errors' => array_values(array_unique($errors))];
+    }
+
+    return ['images' => $images, 'errors' => []];
+}
+
+function delete_uploaded_file(string $absolutePath): void
+{
+    if (is_file($absolutePath) && !@unlink($absolutePath)) {
+        error_log('Unable to delete uploaded file: ' . $absolutePath);
+    }
+}
+
+function delete_uploaded_files(array $absolutePaths): void
+{
+    foreach ($absolutePaths as $path) {
+        delete_uploaded_file((string) $path);
+    }
+}
