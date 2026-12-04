@@ -1,0 +1,48 @@
+# Environment / local configuration
+.env
+.env.*
+!.env.example
+*.local.php
+
+# Composer / Node dependencies
+/vendor/
+/node_modules/
+composer.phar
+
+# Logs and caches
+*.log
+logs/
+/cache/
+*.cache
+.phpunit.result.cache
+.php-cs-fixer.cache
+.phpstan/
+/build/
+/coverage/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# IDE / editor files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Local database dumps and backups
+*.sql.gz
+*.dump
+dump.sql
+
+
+# Miscellaneous
+requirements.md
+detail.md
