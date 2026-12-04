@@ -49,3 +49,7 @@ detail.md
 docs/
 # Git worktrees
 .worktrees/
+
+# ddev generated files (config.yaml is tracked)
+.ddev/*
+!.ddev/config.yaml
