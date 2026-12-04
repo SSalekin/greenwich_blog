@@ -2,7 +2,7 @@
 defined('BLOG_BOOTSTRAP') || exit;
 
 $currentUser = $currentUser ?? null;
-$title = $title ?? 'The Journal';
+$title = $title ?? 'Greenwich Blog';
 $output = $output ?? '';
 ?>
 <!DOCTYPE html>
@@ -10,13 +10,13 @@ $output = $output ?? '';
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title) ?> · The Journal</title>
+    <title><?= e($title) ?> · Greenwich Blog</title>
     <link rel="stylesheet" href="blog.css">
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
-            <a class="wordmark" href="blog.php">The Journal</a>
+            <a class="wordmark" href="blog.php">Greenwich Blog</a>
             <span class="tagline">Stories, ideas, and notes</span>
         </div>
     </header>
@@ -52,6 +52,6 @@ $output = $output ?? '';
         <?= $output ?>
     </main>
 
-    <footer class="site-footer">&copy; <?= date('Y') ?> The Journal</footer>
+    <footer class="site-footer">&copy; <?= date('Y') ?> Greenwich Blog</footer>
 </body>
 </html>

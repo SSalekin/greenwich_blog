@@ -1,4 +1,4 @@
--- Seed data for The Journal blog.
+-- Seed data for Greenwich Blog blog.
 -- Import into the week9 database:
 --   ddev mysql -uroot -proot week9 < database/blog_seed.sql
 --
@@ -16,7 +16,7 @@ INSERT INTO users (username, email, password_hash, role, display_name, bio, crea
 ('alice', 'alice@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', 'Alice Hart', 'Notes on design, attention, and the small details that make a page feel calm.', '2026-11-01 09:00:00'),
 ('ben', 'ben@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', 'Ben Okafor', 'Writing about focus, craft, and the quiet parts of the work.', '2026-11-01 09:05:00'),
 ('chloe', 'chloe@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'user', 'Chloe Lin', 'Reader, journal keeper, and collector of useful routines.', '2026-11-01 09:10:00'),
-('admin', 'admin@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'admin', 'Editorial Team', 'Keeping The Journal tidy and useful.', '2026-11-01 09:15:00')
+('admin', 'admin@example.com', '$2y$12$y4GOGglMt5Htagbob8kqy.OlDwoTEJ52TWirt2V25rXGpCVmP/NKa', 'admin', 'Editorial Team', 'Keeping Greenwich Blog tidy and useful.', '2026-11-01 09:15:00')
 ON DUPLICATE KEY UPDATE
     email = VALUES(email),
     password_hash = VALUES(password_hash),
