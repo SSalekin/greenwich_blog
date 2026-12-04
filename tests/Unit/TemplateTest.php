@@ -37,3 +37,32 @@ test('error template escapes the message', function () {
     assert_contains('&lt;b&gt;Missing&lt;/b&gt;', $html);
     assert_contains('404', $html);
 });
+
+test('blog list renders escaped cards and pagination', function () {
+    $html = render_tpl('blog_list.html.php', [
+        'articles' => [[
+            'id' => 1, 'title' => '<b>T</b>', 'body' => '<script>x</script>',
+            'author_name' => 'alice', 'created_at' => '2026-01-01 10:00:00',
+            'thumbnail_path' => null,
+        ]],
+        'pagination' => ['total' => 12, 'page' => 1, 'pages' => 2],
+    ]);
+    assert_contains('&lt;b&gt;T&lt;/b&gt;', $html);
+    assert_false(str_contains($html, '<script>'));
+    assert_contains('page=2', $html);
+});
+
+test('article view renders escaped body, images, and comments', function () {
+    $html = render_tpl('blog_article.html.php', [
+        'article' => ['id' => 1, 'title' => 'T', 'body' => "Line1\nLine2", 'author_name' => 'alice',
+                      'author_email' => 'a@example.com', 'created_at' => '2026-01-01 10:00:00', 'user_id' => 1],
+        'images' => [['id' => 1, 'file_path' => 'uploads/x.png', 'alt_text' => '<alt>']],
+        'comments' => [],
+        'currentUser' => null,
+        'commentErrors' => [],
+        'commentOld' => [],
+    ]);
+    assert_contains('uploads/x.png', $html);
+    assert_contains('&lt;alt&gt;', $html);
+    assert_contains("Line1<br", $html);
+});
