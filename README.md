@@ -21,6 +21,7 @@ app. The legacy IJDB files are preserved, and the root URL now serves the blog.
 - Search by article title, username, or profile display name
 - Article pages with text, images, author, dates, and comments
 - Public user profiles showing display name, bio, join date, and authored articles
+- Contact page to send an email to the admin
 - Registration and login
 
 ### Registered users
@@ -71,6 +72,7 @@ app. The legacy IJDB files are preserved, and the root URL now serves the blog.
 │
 ├── blog.php                        # Article list, search, pagination
 ├── article.php                     # Single article + comments
+├── contact.php                     # Contact form -> admin email
 ├── profile.php                     # Public/own profile page
 ├── edit-profile.php                # Owner-only profile editing
 ├── register.php                    # Registration
@@ -98,6 +100,7 @@ app. The legacy IJDB files are preserved, and the root URL now serves the blog.
 │   ├── blog_layout.html.php        # Blog shell/header/nav/footer
 │   ├── blog_list.html.php          # Article cards, search, pagination
 │   ├── blog_article.html.php       # Article, images, comments
+│   ├── blog_contact.html.php       # Contact form
 │   ├── blog_profile.html.php       # Profile view
 │   ├── blog_profile_edit.html.php  # Profile editing forms
 │   ├── blog_form.html.php          # Create/edit article form
@@ -196,6 +199,16 @@ All queries use prepared statements with bound parameters.
 - Pagination uses `LIMIT`/`OFFSET`, 10 articles per page.
 - Out-of-range pages clamp to the last page; invalid pages become page 1.
 - Pagination links preserve the search query.
+
+### Contact email
+
+- `contact.php` is public; logged-in users get their name/email prefilled.
+- Name, email, subject, and message are validated and escaped.
+- Every submission is CSRF-protected and includes a hidden honeypot field.
+- A session-based rate limit allows one message per minute.
+- The message is sent with PHP `mail()` to `CONTACT_ADMIN_EMAIL`, with the
+  visitor's address in `Reply-To`.
+- ddev captures the message in Mailpit at `https://coursework.ddev.site:8026`.
 
 ---
 
@@ -332,6 +345,12 @@ Open the site:
 - Blog page: `https://coursework.ddev.site/blog.php`
 - Admin: `https://coursework.ddev.site/admin.php`
 - Profile: `https://coursework.ddev.site/profile.php`
+- Contact: `https://coursework.ddev.site/contact.php`
+- Mailpit (captured email): `https://coursework.ddev.site:8026`
+
+The contact form uses PHP `mail()`, which ddev routes to Mailpit. Change
+`CONTACT_ADMIN_EMAIL` in `.ddev/config.yaml` to the real admin inbox. For real
+external delivery, a configured MTA or SMTP transport is required in production.
 
 If the project has a different ddev name, run `ddev describe` to get the URL.
 
@@ -410,7 +429,7 @@ bash tests/setup_test_db.sh
 php tests/run.php
 ```
 
-Current suite: **53 tests**, all passing.
+Current suite: **55 tests**, all passing.
 
 Manual QA checklist: `tests/manual-checklist.md`.
 
@@ -454,7 +473,8 @@ available at `/index.php`, `/jokes.php`, and `/admin/`.
 
 ## Notes and Limitations
 
-- No email/contact form is implemented.
+- The contact form uses PHP `mail()`; ddev captures it in Mailpit. Real inbox
+  delivery requires a configured MTA/SMTP transport.
 - Comments cannot be edited.
 - Image metadata cannot be edited; images can be added or removed.
 - Admin tables and profile article lists are not paginated.

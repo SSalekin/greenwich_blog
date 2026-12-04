@@ -24,6 +24,7 @@ $output = $output ?? '';
     <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-inner">
             <li><a href="blog.php">Articles</a></li>
+            <li><a href="contact.php">Contact</a></li>
             <?php if ($currentUser !== null): ?>
                 <li><a href="write.php">Write</a></li>
                 <?php if (($currentUser['role'] ?? '') === 'admin'): ?>

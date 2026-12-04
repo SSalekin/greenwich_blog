@@ -95,3 +95,28 @@ test('validate_password_change requires current, length, and confirmation', func
         'current_password' => 'oldpass123', 'new_password' => 'newpass123', 'new_password_confirm' => 'otherpass123',
     ])['new_password_confirm']));
 });
+
+test('validate_contact enforces name, email, subject, and message rules', function () {
+    assert_same([], validate_contact([
+        'name' => 'Alice',
+        'email' => 'alice@example.com',
+        'subject' => 'Hello there',
+        'message' => 'This is a valid contact message.',
+    ]));
+    assert_true(isset(validate_contact([
+        'name' => '', 'email' => 'alice@example.com',
+        'subject' => 'Hello', 'message' => 'This is a valid contact message.',
+    ])['name']));
+    assert_true(isset(validate_contact([
+        'name' => 'Alice', 'email' => 'bad',
+        'subject' => 'Hello', 'message' => 'This is a valid contact message.',
+    ])['email']));
+    assert_true(isset(validate_contact([
+        'name' => 'Alice', 'email' => 'alice@example.com',
+        'subject' => 'Hi', 'message' => 'This is a valid contact message.',
+    ])['subject']));
+    assert_true(isset(validate_contact([
+        'name' => 'Alice', 'email' => 'alice@example.com',
+        'subject' => 'Hello', 'message' => 'short',
+    ])['message']));
+});

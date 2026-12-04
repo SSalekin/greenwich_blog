@@ -98,6 +98,17 @@ empty password). Make `uploads/` writable by the web server and keep the
 
 No admin account is created automatically.
 
+## Contact email
+
+The public contact form sends to `CONTACT_ADMIN_EMAIL`, configured in
+`.ddev/config.yaml` (`admin@example.com` by default). ddev routes PHP `mail()`
+to Mailpit, so messages are captured at `https://coursework.ddev.site:8026`
+rather than delivered to a real inbox.
+
+For production delivery, configure a real MTA or SMTP transport and set
+`CONTACT_ADMIN_EMAIL` to the admin inbox. The visitor's address is used as
+`Reply-To`.
+
 ## Direct-access protection
 
 `.htaccess` files deny direct HTTP access to `includes/`, `templates/`, and

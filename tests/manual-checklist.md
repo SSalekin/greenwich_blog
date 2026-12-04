@@ -79,6 +79,17 @@ Run against a local PHP/Apache/MySQL stack with the `week9` schema imported and
 - [ ] A non-owner receives 403 when posting profile edits.
 - [ ] A guest is redirected to login when trying to edit.
 
+## Contact
+
+- [ ] `contact.php` shows the name, email, subject, and message form publicly.
+- [ ] Logged-in users get their name/email prefilled.
+- [ ] A valid submission redirects with a success message.
+- [ ] The message appears in Mailpit addressed to `CONTACT_ADMIN_EMAIL` with the visitor as `Reply-To`.
+- [ ] Invalid fields return 422 with errors.
+- [ ] Missing/invalid CSRF returns 419.
+- [ ] Filling the hidden `website` honeypot does not send an email.
+- [ ] A second submission within one minute returns 429.
+
 ## Security
 
 - [ ] Title/body/comment containing `<script>alert(1)</script>` renders as text, not script.

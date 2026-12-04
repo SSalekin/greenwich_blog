@@ -16,6 +16,7 @@ web_environment:
     - BLOG_DB_NAME=week9
     - BLOG_DB_USER=root
     - BLOG_DB_PASS=root
+    - CONTACT_ADMIN_EMAIL=admin@example.com
 nodejs_version: "24"
 corepack_enable: false
 

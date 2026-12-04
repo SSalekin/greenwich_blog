@@ -194,6 +194,19 @@ test('edit profile page shows forms and read-only identity', function () {
     assert_contains('action="edit-profile.php"', $html);
 });
 
+test('contact form renders errors, old values, csrf, and honeypot', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_contact.html.php', [
+        'errors' => ['email' => 'Bad <email>'],
+        'old' => ['name' => '<b>Alice</b>', 'email' => 'alice@example.com', 'subject' => 'Hello', 'message' => 'Message'],
+    ]);
+    assert_contains('&lt;b&gt;Alice&lt;/b&gt;', $html);
+    assert_contains('Bad &lt;email&gt;', $html);
+    assert_contains('name="csrf_token"', $html);
+    assert_contains('name="website"', $html);
+    assert_contains('action="contact.php"', $html);
+});
+
 test('blog list shows search form and preserves the query in pagination', function () {
     $html = render_tpl('blog_list.html.php', [
         'articles' => [[

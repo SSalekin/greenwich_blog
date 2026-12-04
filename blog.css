@@ -391,6 +391,24 @@ textarea {
     max-width: 100%;
 }
 
+.contact-intro {
+    max-width: 70ch;
+    color: #334155;
+}
+
+.contact-form textarea {
+    display: block;
+    max-width: 100%;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
 .form-actions {
     display: flex;
     justify-content: flex-end;

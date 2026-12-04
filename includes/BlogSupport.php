@@ -124,6 +124,33 @@ function validate_password_change(array $data): array
     return $errors;
 }
 
+function validate_contact(array $data): array
+{
+    $errors = [];
+    $name = trim((string) ($data['name'] ?? ''));
+    $email = trim((string) ($data['email'] ?? ''));
+    $subject = trim((string) ($data['subject'] ?? ''));
+    $message = trim((string) ($data['message'] ?? ''));
+
+    if (mb_strlen($name) < 1 || mb_strlen($name) > 100) {
+        $errors['name'] = 'Name must be 1-100 characters.';
+    }
+
+    if ($email === '' || mb_strlen($email) > 255 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = 'Enter a valid email address.';
+    }
+
+    if (mb_strlen($subject) < 3 || mb_strlen($subject) > 150) {
+        $errors['subject'] = 'Subject must be 3-150 characters.';
+    }
+
+    if (mb_strlen($message) < 10 || mb_strlen($message) > 5000) {
+        $errors['message'] = 'Message must be 10-5,000 characters.';
+    }
+
+    return $errors;
+}
+
 function normalize_page(mixed $value): int
 {
     $page = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -354,4 +381,45 @@ function delete_uploaded_files(array $absolutePaths): void
     foreach ($absolutePaths as $path) {
         delete_uploaded_file((string) $path);
     }
+}
+
+function contact_admin_email(): string
+{
+    $email = (string) (getenv('CONTACT_ADMIN_EMAIL') ?: 'admin@example.com');
+
+    return filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : 'admin@example.com';
+}
+
+function send_contact_email(array $data): bool
+{
+    $to = contact_admin_email();
+    $name = trim(str_replace(["\r", "\n"], ' ', (string) ($data['name'] ?? '')));
+    $email = trim((string) ($data['email'] ?? ''));
+    $subject = trim(str_replace(["\r", "\n"], ' ', (string) ($data['subject'] ?? '')));
+    $message = trim((string) ($data['message'] ?? ''));
+
+    $from = (string) (getenv('CONTACT_FROM_EMAIL') ?: 'no-reply@localhost');
+    $from = str_replace(["\r", "\n"], '', $from);
+
+    $body = "New contact message from Greenwich Blog\n\n";
+    $body .= "Name: {$name}\n";
+    $body .= "Email: {$email}\n";
+    $body .= "Subject: {$subject}\n\n";
+    $body .= "Message:\n{$message}\n";
+
+    $headers = implode("\r\n", [
+        'From: Greenwich Blog <' . $from . '>',
+        'Reply-To: ' . $email,
+        'Content-Type: text/plain; charset=UTF-8',
+        'X-Mailer: PHP/' . phpversion(),
+    ]);
+
+    return mail($to, '[Greenwich Blog] ' . $subject, $body, $headers);
+}
+
+function contact_rate_limited(): bool
+{
+    $lastSent = (int) ($_SESSION['contact_last_sent'] ?? 0);
+
+    return $lastSent > 0 && (time() - $lastSent) < 60;
 }
