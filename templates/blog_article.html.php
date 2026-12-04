@@ -7,14 +7,14 @@
     </p>
 
     <?php if (user_can_manage_article($currentUser, $article)): ?>
-        <p>
-            <a href="edit-article.php?id=<?= (int) $article['id'] ?>">Edit</a>
-        </p>
-        <form action="delete-article.php" method="post" class="action-form">
-            <?= csrf_field() ?>
-            <input type="hidden" name="id" value="<?= (int) $article['id'] ?>">
-            <button type="submit">Delete article</button>
-        </form>
+        <div class="article-actions">
+            <a class="button-link" href="edit-article.php?id=<?= (int) $article['id'] ?>">Edit</a>
+            <form action="delete-article.php" method="post" class="action-form">
+                <?= csrf_field() ?>
+                <input type="hidden" name="id" value="<?= (int) $article['id'] ?>">
+                <button type="submit">Delete article</button>
+            </form>
+        </div>
     <?php endif; ?>
 
     <div class="article-body"><?= nl2br(e($article['body'])) ?></div>

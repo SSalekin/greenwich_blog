@@ -266,6 +266,31 @@ p {
     color: #1e293b;
 }
 
+.article-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0.75rem 0 1rem;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 0.65rem 1.1rem;
+    color: var(--blue-700);
+    background: var(--surface);
+    border: 1px solid var(--blue-700);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.button-link:hover {
+    color: var(--blue-800);
+    background: var(--blue-50);
+    text-decoration: none;
+}
+
 .article-images img {
     display: block;
     max-width: 100%;
@@ -579,6 +604,11 @@ tbody tr:hover {
 .action-form button {
     padding: 0.35rem 0.6rem;
     font-size: 0.85rem;
+}
+
+.article-actions .action-form button {
+    padding: 0.65rem 1.1rem;
+    font-size: 0.95rem;
 }
 
 /* Responsive */

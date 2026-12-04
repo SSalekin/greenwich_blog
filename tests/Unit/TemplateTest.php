@@ -199,3 +199,23 @@ test('blog list shows search form and preserves the query in pagination', functi
     ]);
     assert_contains('No articles match', $empty);
 });
+
+test('article owner actions are grouped in one row', function () {
+    $_SESSION = ['csrf_token' => str_repeat('a', 64)];
+    $html = render_tpl('blog_article.html.php', [
+        'article' => [
+            'id' => 1, 'user_id' => 1, 'title' => 'Title', 'body' => 'Body',
+            'author_name' => 'alice', 'author_email' => 'alice@example.com',
+            'created_at' => '2026-01-01 10:00:00',
+        ],
+        'images' => [],
+        'comments' => [],
+        'currentUser' => ['id' => 1, 'username' => 'alice', 'role' => 'user'],
+        'commentErrors' => [],
+        'commentOld' => [],
+    ]);
+    assert_contains('class="article-actions"', $html);
+    assert_contains('button-link', $html);
+    assert_contains('edit-article.php?id=1', $html);
+    assert_contains('delete-article.php', $html);
+});
